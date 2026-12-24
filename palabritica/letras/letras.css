@@ -23,10 +23,18 @@
 .f{isolation:isolate}
 :is(.f.ok,.f.casi)::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background-size:100% 100%}
 /* Nombre pintado como carreta */
-h1{position:relative;padding-left:1.28em}h1::before{content:"";position:absolute;left:0;top:50%;width:1.12em;height:1.12em;transform:translateY(-50%);background:url(rueda.svg) center/contain;border-radius:50%;box-shadow:0 2px 5px #0009}
-.nom{color:#fff3d2;text-shadow:0 1px 0 #ffd447,0 .05em 0 #dd4a14,0 .09em 0 #b5340a,0 .13em 0 #0c3f6e,0 .2em .2em #000a}
-:root[data-fondo=papel] .nom{color:#cf3f0d;text-shadow:0 .045em 0 #0c3f6e}
+h1{position:relative;padding-left:1.28em}h1::before{content:"";position:absolute;left:0;top:50%;width:1.12em;height:1.12em;transform:translateY(-50%);background:var(--simbolo) center/contain;border-radius:50%;box-shadow:0 2px 5px #0009}
+/* Cada entrada estrena nombre y símbolo; el guion del principio de index.html escoge data-nombre */
+:root{--nombre:url(nombre-atardecer.svg);--simbolo:url(simbolo-atardecer.svg)}
+:root[data-nombre=carreta]{--nombre:url(nombre-carreta.svg);--simbolo:url(simbolo-carreta.svg)}
+:root[data-nombre=guaria]{--nombre:url(nombre-guaria.svg);--simbolo:url(simbolo-guaria.svg)}
+:root[data-nombre=bandera]{--nombre:url(nombre-bandera.svg);--simbolo:url(simbolo-bandera.svg)}
+:root[data-nombre=colores]{--nombre:url(nombre-colores.svg);--simbolo:url(simbolo-colores.svg)}
+/* El nombre es un dibujo (generar_nombre.py); el texto sigue ahí para buscadores y lectores de pantalla */
+.nom{display:inline-block;vertical-align:middle;height:1.2em;aspect-ratio:577/104;overflow:hidden;color:transparent;font-size:inherit;background:var(--nombre) center/contain no-repeat;white-space:nowrap;text-indent:200%}
 body::after{content:"";position:fixed;inset:0 0 auto;height:8px;background:url(cenefa.svg) center/40px 8px;box-shadow:0 1px 4px #0008;pointer-events:none}
 #letrasop{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-bottom:18px}#letrasop button{display:grid;gap:8px;justify-items:center;padding:12px 4px 8px;border-radius:8px;background:#efe4cc;color:var(--ink);font-size:15px}#letrasop span{display:flex;gap:6px}#letrasop .f{--t:42px;width:42px;height:42px}#letrasop [aria-pressed=true]{outline:4px solid #2a1c14;outline-offset:1px}
 dialog h3{font:800 17px Bitter,Georgia,serif;margin:0 0 10px}
 @media(max-width:820px),(max-height:500px) and (orientation:landscape){header h1{padding-left:44px}header h1::before{width:37px;height:37px}header h1 small{font-size:12px;white-space:nowrap}body::after{height:6px;background-size:30px 6px}}
+
+@media(max-width:820px),(max-height:500px) and (orientation:landscape){header h1 .nom{display:block;height:27px;margin:-3px 0 -2px}}

@@ -6,7 +6,7 @@
 <meta property="og:title" content="Palabritica: juego de palabras ticas">
 <meta property="og:description" content="Juego de palabras ticas gratis: adivine la palabra del día, haga sopas de letras y crucigramas con palabras de Costa Rica y aprenda qué significan.">
 <link rel="canonical" href="https://morascorp.github.io/palabritica/">
-<link rel="icon" type="image/svg+xml" href="letras/rueda.svg">
+<link rel="icon" type="image/svg+xml" href="letras/simbolo-carreta.svg">
 <meta property="og:url" content="https://morascorp.github.io/palabritica/">
 <meta property="og:image" content="https://morascorp.github.io/palabritica/portada.jpg">
 <meta property="og:image:width" content="1200">
@@ -163,7 +163,11 @@ h1 small{font:600 17px/1.2 Karla,system-ui,sans-serif;margin-left:6px}
 @media(min-width:821px) and (min-height:640px){:root[data-fondo=volcan] #hoja,:root[data-fondo=volcan] #p-crucigrama .hoja,:root[data-fondo=volcan] .lado{align-self:end}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 #acerca{max-width:1048px;margin:28px auto 24px;padding:22px 24px;width:calc(100% - 32px);box-sizing:border-box;border-radius:8px;background:#fffdf4;color:var(--ink);box-shadow:0 8px 20px #0007}#acerca p,#acerca ul{max-width:70ch;margin:10px 0 0}#acerca ul{padding-left:20px;display:grid;gap:6px}#acerca .nota{font-size:14px;color:#5e4a3a}#acerca a{color:inherit}
-</style><link rel="stylesheet" href="letras/letras.css"><script src="medir.js"></script></head><body>
+</style><script>{
+// Cada vez que se entra sale el siguiente diseño del nombre; la primera vez, uno al azar
+const D=['atardecer','carreta','guaria','bandera','colores'];let k=-1;try{k=D.indexOf(JSON.parse(localStorage.getItem('vara-nombre')))}catch{}
+k=k<0?Math.random()*5|0:(k+1)%5;document.documentElement.dataset.nombre=D[k];try{localStorage.setItem('vara-nombre',JSON.stringify(D[k]))}catch{}
+}</script><link rel="stylesheet" href="letras/letras.css"><script src="medir.js"></script></head><body>
 <header><h1><span class="nom">Palabritica</span> <small>Juego de palabras ticas</small></h1><button id="abref">Personalizar</button><nav id="juegos" class="aps" aria-label="Juegos"><a href="#adivinar">Adivinar</a><a href="#sopa">Sopa de letras</a><a href="#crucigrama">Crucigrama</a></nav></header>
 <main id="p-adivinar">
 <section id="jue" aria-label="Juego"><div id="aps" class="aps" role="group" aria-label="Cantidad de letras"></div><div id="tab"></div><p id="msg" aria-live="polite"></p><div id="tec"></div></section>
