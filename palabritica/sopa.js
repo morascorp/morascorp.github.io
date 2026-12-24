@@ -19,9 +19,9 @@ const linea=(a,b,col,cls='')=>{const m=i=>[(i%T)*10+5,(i/T|0)*10+5],[x1,y1]=m(a)
 const raya=()=>{$('marcas').innerHTML=S.pal.map((p,i)=>p.ya?linea(p.a,p.b,COL[i]):'').join('')+(desde!==null?linea(desde,hasta??desde,'#c9b48c'):'')};
 const nombre=w=>PALABRAS.find(p=>p[0]===w)?.[1]||w.toLowerCase();
 const pinta=()=>{$('letras').innerHTML=S.c.map(l=>`<span>${l}</span>`).join('');$('lista').innerHTML=S.pal.map((p,i)=>`<li${p.ya?` class="ya" style="--c:${COL[i]}"`:''}>${p.w}</li>`).join('');
-$('temas').innerHTML=TEMAS.map((t,i)=>`<button data-t="${i}" aria-pressed="${i===S.tema}">${t[0]}</button>`).join('');$('otras').className=S.pal.every(p=>p.ya)?'b':'b l';raya()};
+$('temas').innerHTML=TEMAS.map((t,i)=>`<button data-t="${i}" aria-pressed="${i===S.tema}">${t[0]}</button>`).join('');$('otras').className=S.pal.every(p=>p.ya)?'b':'b l';$('sotra').classList.toggle('lista',S.pal.every(p=>p.ya));$('stema').textContent=TEMAS[S.tema][0];raya()};
 const di=(t,s='')=>{$('smsg').textContent=t;$('sdet').textContent=s};
-const estado=()=>{const f=S.pal.filter(p=>!p.ya).length;di(f?(f===CUANTAS?`Arrastre el ${matchMedia('(pointer:coarse)').matches?'dedo':'mouse'} sobre las palabras de la lista.`:`Faltan ${f}.`):'¡Tuanis, las encontró todas!')};
+const estado=()=>{const f=S.pal.filter(p=>!p.ya).length;di(f?(f===CUANTAS?`Pase el ${matchMedia('(pointer:coarse)').matches?'dedo':'mouse'} sobre cada palabra.`:`Faltan ${f}.`):'¡Tuanis, las encontró todas!')};
 const nueva=t=>{S=arma(t);guarda('vara-sopa',S);desde=hasta=null;pinta();estado()};
 // Lleva el dedo a la recta más cercana: horizontal, vertical o diagonal
 const recta=(a,b)=>{const ax=a%T,ay=a/T|0,dx=b%T-ax,dy=(b/T|0)-ay;if(!dx&&!dy)return a;const o=Math.round(Math.atan2(dy,dx)/(Math.PI/4)),ux=Math.round(Math.cos(o*Math.PI/4)),uy=Math.round(Math.sin(o*Math.PI/4));let k=Math.max(Math.abs(dx),Math.abs(dy)),x,y;do{x=ax+ux*k;y=ay+uy*k;k--}while(x<0||y<0||x>=T||y>=T);return y*T+x};
@@ -34,7 +34,7 @@ if(desde!==null&&c!==desde){hasta=recta(desde,c);if(prueba()){arrastra=false;ret
 t.onpointermove=e=>{if(!arrastra)return;const h=recta(desde,celda(e));if(h!==hasta){hasta=h;raya()}};
 // Un toque sin arrastrar deja marcada la primera letra; el segundo toque marca la última
 t.onpointerup=()=>{if(!arrastra)return;arrastra=false;if(hasta!==desde)prueba()};t.onpointercancel=()=>{arrastra=false;desde=hasta=null;raya()};
-$('temas').onclick=e=>{const b=e.target.closest('[data-t]');if(b&&+b.dataset.t!==S.tema)nueva(+b.dataset.t)};$('otras').onclick=()=>nueva(S.tema);
-$('spista').onclick=()=>{const p=S.pal.find(p=>!p.ya);if(!p)return;desde=p.a;hasta=p.a;raya();di(`${p.w} empieza en la letra marcada.`)};
+$('temas').onclick=e=>{const b=e.target.closest('[data-t]');if(b&&+b.dataset.t!==S.tema)nueva(+b.dataset.t)};$('sotra').onclick=$('otras').onclick=()=>nueva(S.tema);
+$('spista2').onclick=$('spista').onclick=()=>{const p=S.pal.find(p=>!p.ya);if(!p)return;desde=p.a;hasta=p.a;raya();di(`${p.w} empieza en la letra marcada.`)};
 S=lee('vara-sopa',null);if(S&&TEMAS[S.tema]&&S.c?.length===T*T){pinta();estado()}else nueva(0);
 }
