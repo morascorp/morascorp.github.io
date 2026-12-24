@@ -7,6 +7,7 @@
 <title>Mora's Corp: juegos hechos en Costa Rica</title>
 <meta name="description" content="Juegos gratis hechos en Costa Rica por Mora's Corp: Palabritica, de palabras ticas, y Se borró el mapa, de memoria. Sin instalar nada.">
 <link rel="canonical" href="https://morascorp.github.io/">
+<link rel="icon" type="image/svg+xml" href="/inicio/mora.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;800&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -18,24 +19,27 @@ footer{font-size:14px;padding:18px max(5vw,20px)}
 
 body{background:linear-gradient(#45b4e6,#bfe9f5 420px);color:#15364a}
 main{position:relative;overflow:hidden;z-index:0;padding-top:34px;text-align:center;display:flex;flex-direction:column}
-.cielo{position:absolute;left:50%;top:0;width:max(100%,1200px);max-width:none;transform:translateX(-50%);z-index:-1}
+.cielo{position:absolute;left:50%;bottom:140px;width:max(100%,1200px);max-width:none;transform:translateX(-50%);z-index:-1}
+.t{position:relative;z-index:2}
 h1{font:400 clamp(50px,8vw,100px)/1 "Lilita One","Arial Black",sans-serif;color:#fff;text-shadow:0 5px 0 #15597b}
 .lema{font-size:21px;font-weight:800;margin-top:12px;color:#0d3448}
-.js{display:flex;justify-content:center;gap:5vw;padding:48px 20px 0;margin-top:auto;position:relative;background:linear-gradient(transparent 0 calc(100% - 150px),#c9c3b8 0 calc(100% - 118px),#8f8a82 0 calc(100% - 112px),#4a4d55 0)}
-.j{width:min(100%,460px)}.j svg{width:100%;filter:drop-shadow(10px 6px 0 #15364a33);transition:transform .15s}.j:hover svg{transform:translateY(-6px)}
-.j p{color:#fff;font-weight:500;padding:18px 6px 14px;line-height:1.35;min-height:118px}
+.js{--c:#4a4d55;display:flex;justify-content:center;align-items:flex-end;gap:4vw;padding:44px 20px 0;margin-top:auto;position:relative;background:linear-gradient(transparent 0 calc(100% - 150px),#c9c3b8 0 calc(100% - 118px),#8f8a82 0 calc(100% - 112px),var(--c) 0)}
+.j{width:min(100%,430px);position:relative}.j svg{width:100%;filter:drop-shadow(10px 6px 0 #15364a33);transition:transform .15s}.j:hover svg{transform:translateY(-6px)}
+.j p{color:#fff;font-weight:500;padding:18px 6px 14px;line-height:1.35;height:118px}
+.mora{height:auto} .c{position:relative;flex:none;padding-bottom:124px}
 footer{background:#4a4d55;color:#fff;text-align:center;border-top:4px dashed #ffd447}
-@media(max-width:760px){.cielo{height:100%;width:auto}.js{flex-direction:column;align-items:center;gap:0;background:none;padding:40px 0 0}.j{width:100%;background:linear-gradient(transparent 0 calc(100% - 118px),#c9c3b8 0 calc(100% - 96px),#4a4d55 0)}.j svg{width:min(88%,420px);margin:auto}.j p{padding:30px 24px 10px;min-height:96px;font-size:16px;margin-top:0}.j+.j{padding-top:36px}}
-@media(prefers-reduced-motion:reduce){.j svg{transition:none}}
+@media(max-width:760px){.cielo{height:100%;width:auto;bottom:0}.lema{font-size:19px;padding:0 20px}.js{flex-direction:column;align-items:center;gap:0;background:none;padding:36px 0 0}.j{width:100%;background:linear-gradient(transparent 0 calc(100% - 118px),#c9c3b8 0 calc(100% - 96px),var(--c) 0)}.j svg{width:min(88%,420px);margin:auto}.j p{padding:30px 24px 0;height:96px;font-size:16px}.j:last-child{padding-top:32px}.c{padding:0;order:-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+.c{width:18vw;max-width:214px}.c svg{width:100%;filter:drop-shadow(10px 6px 0 #15364a33)}.c .mora{width:62%;margin:0 auto -13%;position:relative;z-index:1}.js{gap:2vw}
+@media(max-width:760px){.c{width:100%;max-width:none;margin-bottom:34px;background:linear-gradient(transparent 0 calc(100% - 46px),#c9c3b8 0 calc(100% - 26px),var(--c) 0)}.c>*{display:block}.c svg{width:180px;margin:auto;padding-bottom:36px}.c .mora{width:112px;margin:0 auto -24px}}
 </style>
 </head>
 <body>
-<main><svg class="cielo" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#fff" opacity=".9"><path d="M60 210q10-40 50-32q22-34 60-10q44-6 44 42z"/><path d="M960 190q8-34 44-28q24-30 56-6q40-4 40 34z"/></g>
-<path d="M0 520L250 380 420 460 640 230Q664 214 690 232L900 450 1040 390 1200 470V760H0Z" fill="#7fb7c9"/><path d="M640 230Q664 214 690 232L716 262 688 256 668 276 646 254 620 252Z" fill="#dff1f5"/>
-<path d="M0 560Q180 460 380 540T760 520 1200 540V760H0Z" fill="#5fb37a"/><path d="M0 620Q260 540 560 610T1200 590V760H0Z" fill="#3f9a62"/><g transform="translate(70 440) scale(1.15)"><path d="M-4 0Q6 90 -2 240H10Q14 90 5 0Z" fill="#8a5a3b"/><path transform="rotate(-160)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#1f7a4a"/><path transform="rotate(-115)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#2a9458"/><path transform="rotate(-65)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#1f7a4a"/><path transform="rotate(-20)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#2a9458"/><path transform="rotate(20)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#1f7a4a"/><path transform="rotate(150)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#2a9458"/></g><g transform="translate(1140 410) scale(1.25)"><path d="M-4 0Q6 90 -2 240H10Q14 90 5 0Z" fill="#8a5a3b"/><path transform="rotate(-160)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#1f7a4a"/><path transform="rotate(-115)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#2a9458"/><path transform="rotate(-65)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#1f7a4a"/><path transform="rotate(-20)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#2a9458"/><path transform="rotate(20)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#1f7a4a"/><path transform="rotate(150)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#2a9458"/></g></svg>
-<h1>Mora's Corp</h1><p class="lema">Juegos hechos en Costa Rica, gratis y sin instalar nada.</p>
-<div class="js"><a class="j" href="/palabritica/" aria-label="Palabritica"><svg viewBox="0 0 480 400" role="img" aria-label="Local con el rótulo Palabritica">
+<main><svg class="cielo" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#fff" opacity=".9"><path d="M60 150q10-40 50-32q22-34 60-10q44-6 44 42z"/><path d="M960 130q8-34 44-28q24-30 56-6q40-4 40 34z"/></g>
+<path d="M0 420L250 290 420 370 560 246Q584 232 610 248L780 380 1040 300 1200 370V620H0Z" fill="#7fb7c9"/>
+<path d="M0 440Q180 360 380 440T760 420 1200 440V620H0Z" fill="#5fb37a"/><path d="M0 510Q260 440 560 500T1200 480V620H0Z" fill="#3f9a62"/><g transform="translate(0 -40)"><g transform="translate(70 440) scale(1.15)"><path d="M-4 0Q6 90 -2 240H10Q14 90 5 0Z" fill="#8a5a3b"/><path transform="rotate(-160)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#1f7a4a"/><path transform="rotate(-115)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#2a9458"/><path transform="rotate(-65)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#1f7a4a"/><path transform="rotate(-20)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#2a9458"/><path transform="rotate(20)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#1f7a4a"/><path transform="rotate(150)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#2a9458"/></g><g transform="translate(1140 410) scale(1.25)"><path d="M-4 0Q6 90 -2 240H10Q14 90 5 0Z" fill="#8a5a3b"/><path transform="rotate(-160)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#1f7a4a"/><path transform="rotate(-115)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#2a9458"/><path transform="rotate(-65)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#1f7a4a"/><path transform="rotate(-20)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#2a9458"/><path transform="rotate(20)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#1f7a4a"/><path transform="rotate(150)" d="M0 0Q34 -26 74 6Q36 -6 0 0Z" fill="#2a9458"/></g></g></svg>
+<div class="t"><h1>Mora's Corp</h1><p class="lema">Juegos hechos en Costa Rica, gratis y sin instalar nada.</p></div><div class="js"><a class="j" href="/palabritica/" aria-label="Palabritica"><svg viewBox="0 0 480 400" role="img" aria-label="Local con el rótulo Palabritica">
 <defs><clipPath id="vb5265c"><rect x="42" y="166" width="262" height="150" rx="4"/></clipPath></defs>
 <path d="M22 72H458V392H22Z" fill="#f7b733"/><path d="M22 72H458V100H22Z" fill="#d8951c"/>
 <path d="M22 340H458V392H22Z" fill="#1d6fa5"/>
@@ -47,7 +51,7 @@ footer{background:#4a4d55;color:#fff;text-align:center;border-top:4px dashed #ff
 <path d="M30 324H316V334H30Z" fill="#fff"/>
 <rect x="338" y="176" width="94" height="216" fill="#fffaf0"/><rect x="346" y="184" width="78" height="208" fill="#b5265c"/>
 <path d="M354 194H381V270H354ZM389 194H416V270H389ZM354 284H381V376H354ZM389 284H416V376H389Z" fill="#0003"/><circle cx="414" cy="290" r="5" fill="#ffd447"/>
-</svg><p>Adiviná la palabra del día y resolvé sopas de letras y crucigramas con palabras ticas.</p></a><a class="j" href="/se-borro-el-mapa/" aria-label="Se borró el mapa"><svg viewBox="0 0 480 400" role="img" aria-label="Local con el rótulo Se borró el mapa">
+</svg><p>Adiviná la palabra del día y resolvé sopas de letras y crucigramas con palabras ticas.</p></a><div class="c"><svg viewBox="0 0 260 410" role="img" aria-label="Kiosco con una mora"><path d="M34 108H46V398H34ZM214 108H226V398H214Z" fill="#fffaf0"/><path d="M46 100H214V294H46Z" fill="#ffe2ae"/><path d="M96 284H164V288H96Z" fill="#d9a866"/><image href="/inicio/mora.svg" x="74" y="134" width="112" height="157"/><path d="M22 286H238V302H22Z" fill="#fffaf0"/><path d="M30 302H230V400H30Z" fill="#a32a68"/><path d="M50 302H70V400H50Z" fill="#8a1f56"/><path d="M90 302H110V400H90Z" fill="#8a1f56"/><path d="M130 302H150V400H130Z" fill="#8a1f56"/><path d="M170 302H190V400H170Z" fill="#8a1f56"/><path d="M210 302H230V400H210Z" fill="#8a1f56"/><path d="M10 62H40V104A15 15 0 0 1 10 104Z" fill="#d1307f"/><path d="M40 62H70V104A15 15 0 0 1 40 104Z" fill="#fffaf0"/><path d="M70 62H100V104A15 15 0 0 1 70 104Z" fill="#d1307f"/><path d="M100 62H130V104A15 15 0 0 1 100 104Z" fill="#fffaf0"/><path d="M130 62H160V104A15 15 0 0 1 130 104Z" fill="#d1307f"/><path d="M160 62H190V104A15 15 0 0 1 160 104Z" fill="#fffaf0"/><path d="M190 62H220V104A15 15 0 0 1 190 104Z" fill="#d1307f"/><path d="M220 62H250V104A15 15 0 0 1 220 104Z" fill="#fffaf0"/><path d="M10 62L40 26H220L250 62Z" fill="#7a1c50"/></svg></div><a class="j" href="/se-borro-el-mapa/" aria-label="Se borró el mapa"><svg viewBox="0 0 480 400" role="img" aria-label="Local con el rótulo Se borró el mapa">
 <defs><clipPath id="v1f5f8b"><rect x="42" y="166" width="262" height="150" rx="4"/></clipPath></defs>
 <path d="M22 72H458V392H22Z" fill="#7fd1c1"/><path d="M22 72H458V100H22Z" fill="#5cb3a2"/>
 <path d="M22 340H458V392H22Z" fill="#e4572e"/>
